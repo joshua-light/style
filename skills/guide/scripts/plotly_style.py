@@ -19,11 +19,11 @@ import plotly.graph_objects as go
 import plotly.io as pio
 
 INK = "#000000"
-SUNKEN = "#212121"
-PANEL = "#333333"
+SUNKEN = "#181818"
+PANEL = "#292929"
 TEXT = "#d9d9d9"
 DIM = "#a3a3a3"
-SERIES = ["#528ebf", "#c3ad48", "#9466ba", "#ce7b47", "#bec1c6", "#d28aac"]
+SERIES = ["#5d9fd8", "#c6b151", "#966ebf", "#cf7f4c", "#bfc3c8", "#d58bae"]
 FONT = "Expressway, Fira Sans, sans-serif"
 
 

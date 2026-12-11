@@ -62,7 +62,7 @@ DASHED = re.compile(r"\b(dashed|dotted)\b")
 OWNED = re.compile(
     r"^--(texture|hatch|border|outline|fit|ink-ring|line|ring|font[\w-]*|code-[\w-]+|fs-[\w-]+|lh-[\w-]+|s[1-7]|"
     r"ink|sunken|page|inset|panel|raised|head|surface|text(-[\w-]+)?|"
-    r"azure|gold|amethyst|copper|silver|rose|green|yellow|red|c[1-6]|c-other|good|warn|bad|info|"
+    r"azure|gold|amethyst|copper|silver|rose|green|yellow|red|blue|c[1-6]|c-other|good|warn|bad|info|"
     r"class-[\w-]+|quality-[\w-]+)$")
 TOKEN_USE = re.compile(r"var\(\s*(--[\w-]+)\s*(,)?")
 TOKEN_NAME = re.compile(r"(--[A-Za-z_][\w-]*)")

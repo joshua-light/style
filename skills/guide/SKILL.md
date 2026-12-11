@@ -149,11 +149,11 @@ The style is dark only. Never add a light theme.
 | Token | Value | Use |
 | --- | --- | --- |
 | `--ink` | `#000000` | Every border, every outline. The only black. |
-| `--sunken` | `#212121` | Table heads (`--head`), bar tracks, code, wells. |
-| `--page` | `#262626` | The page. |
-| `--inset` | `#2b2b2b` | A box inside a box: nested panels, table rows. |
-| `--panel` | `#333333` | Top-level boxes: panels, callouts, slides. |
-| `--raised` | `#3f3f3f` | Neutral tags. |
+| `--sunken` | `#181818` | Table heads (`--head`), bar tracks, code, wells. |
+| `--page` | `#1d1d1d` | The page. |
+| `--inset` | `#212121` | A box inside a box: nested panels, table rows. |
+| `--panel` | `#292929` | Top-level boxes: panels, callouts, slides. |
+| `--raised` | `#353535` | Neutral tags. |
 
 - Every container edge is `1px solid #000`. The one other edge is dashed, for a part that is not there yet (see Lines).
 - Nothing is rounded: no `border-radius`. Two shapes are round: the pie chart, and a chart's markers (see Charts). Every box, tag, swatch, and list marker stays square.
@@ -161,6 +161,8 @@ The style is dark only. Never add a light theme.
 - Depth comes from the gray steps. No soft shadows, no blur, no glow, no transparency.
 - No box has a head bar. Panel titles and callout kinds sit on the top border (see On the border). Table rows are `--inset`; heads are flat `--head`, one step darker, never textured, never coloured. A hovered row turns `--panel`.
 - Nothing has a gradient.
+- The surfaces sat 4 points of lightness higher at first, with the page at `#262626`. Nothing stood between the ink and the darkest gray, and the page read shallow and empty. All five went down together.
+- Do not lower them much further. A black border needs a gray to show on: ink against the page is already down from 1.39 to 1.25 to 1.
 
 ## Lines and hatching
 
@@ -317,26 +319,27 @@ Every gap is one of seven steps. Each has one meaning.
 
 ## Colour
 
-The accent is `--accent` `#bb966e`: the Warrior class colour (`#c69b6d`), softened like the data colours. It dresses text only: links and eyebrows.
+The accent is `--accent` `#c79c70`: the Warrior class colour (`#c69b6d`), softened like the data colours and lifted 2 points with them. It dresses text only: links and eyebrows.
 
 - Charts never use the accent. No bar, column, line, swatch, or tag is filled with `--accent`, and no series colour is defined from it. Changing the accent must not recolour any data.
 - The accent is not a replacement for other colours. States keep their usual colours: green for good, red for bad. A gain, a kill, or a tip is green, never the accent.
 
-Data and state colours are three metals and six enamels:
+Data and state colours are three metals and six enamels, and a blue for notes:
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--azure` | `#528ebf` | Series. Also neutral notes. A mid blue: the first, lighter azure read too bright on note tags. |
-| `--gold` | `#c3ad48` | Series. |
-| `--amethyst` | `#9466ba` | Series. |
-| `--copper` | `#ce7b47` | Series. |
-| `--silver` | `#bec1c6` | Series. |
-| `--rose` | `#d28aac` | Series. |
-| `--green` | `#7fb64d` | Positive state. Never a series. A warm green that leans yellow: never teal, mint, or blue-green. |
-| `--yellow` | `#eddc59` | Warning, needs attention. Never a series. Never orange. |
-| `--red` | `#d64c3b` | Negative state, danger. Never a series. A warm red that leans yellow: never crimson or pink. |
+| `--azure` | `#5d9fd8` | Series. Lifted with amethyst: while both were dark, the two merged for green-weak sight. |
+| `--gold` | `#c6b151` | Series. |
+| `--amethyst` | `#966ebf` | Series. |
+| `--copper` | `#cf7f4c` | Series. |
+| `--silver` | `#bfc3c8` | Series. |
+| `--rose` | `#d58bae` | Series. |
+| `--green` | `#7bb354` | Positive state. Never a series. A warm green that leans yellow: never teal, mint, or blue-green. |
+| `--yellow` | `#eadc73` | Warning, needs attention. Never a series. Never orange. |
+| `--red` | `#d05245` | Negative state, danger. Never a series. A warm red that leans yellow: never crimson or pink. |
+| `--blue` | `#528ebf` | Neutral notes. Never a series. The blue azure was before its lift: under a tag's ink text the lighter one read too bright. |
 
-State tokens: `--good` green, `--warn` yellow, `--bad` red, `--info` azure.
+State tokens: `--good` green, `--warn` yellow, `--bad` red, `--info` blue.
 
 Series colours, assigned in this order: `--c1` azure, `--c2` gold, `--c3` amethyst, `--c4` copper, `--c5` silver, `--c6` rose. `--c-other` `#7a7a7a` holds everything past six. A mark with no `--fill` takes `--c1`.
 
@@ -371,7 +374,9 @@ Colour is the page's highlighter. Before drawing, give each kind of thing the pa
 - State colours stay state. Green and red never code a thing.
 - Decoration takes no code. A tile that only dresses a list item may wear any series colour, but where the page has codes, keep tiles neutral unless they carry one.
 
-- Every colour here is a pure hue mixed 12% toward mid gray (`#707070`, in OKLab), so fills sit with the softened text. Soften a new colour by the same share; never paste in a pure hue.
+- Every colour here began as a pure hue mixed 12% toward mid gray (`#707070`, in OKLab), so fills sit with the softened text. Soften a new colour by the same share; never paste in a pure hue.
+- The data and state colours were then evened in OKLCH, each hue kept within 4 degrees. Red, green, and yellow lost chroma; azure and amethyst gained lightness. Red had been 1.8 times as loud as azure, the default chart colour.
+- Keep a new data colour inside the same range: chroma from 0.10 to 0.16. Silver is the one colour below it.
 - Never add an amber, lime, or second yellow. None separates from gold, least of all for colour-blind readers. `--yellow` separates only because it is much lighter: never darken it.
 - Set a fill with `style="--fill: var(--c2)"`.
 - A colour follows its entity across every chart on the page, whatever its rank.
@@ -538,7 +543,7 @@ Code is set in the monospace face inside a `--sunken` box with a black border.
 - **Transcript** (`.chat`): one `.callout` per message, with the speaker's name in its `.callout-head`. The reader's own messages take `.me`: they stand at the right under a neutral tag. Give each other speaker a series colour with `--fill`, and keep it across the page.
 - **For and against** (`ul.pros`, `ul.cons`): each in a panel named on its border. The stylesheet draws the plus and the minus; never type them.
 - **Options** (a `.table` with one column per option): give the chosen column's cells `.pick` and put a `.tag.good` in its head. A yes, no, or partly cell is a `.state`.
-- **Status list** (`ul.claims` again): the task in `<strong>`, its state in the tag, a note in the `<p>`. "Done" green, "Doing" azure, "Blocked" red, "Planned" neutral.
+- **Status list** (`ul.claims` again): the task in `<strong>`, its state in the tag, a note in the `<p>`. "Done" green, "Doing" blue, "Blocked" red, "Planned" neutral.
 - **Board**: one panel per column, named on its border with its count in a tag, and a `.node` per card. A card not started is `.node.ghost`.
 - **Decision**: a `.callout.tip` named "Decision", glyph `checkbox-circle`. The decision in `<strong>`, then the reason.
 - **Margin note** (`aside.margin`): a note, a source, or a small figure in the room the prose measure leaves at the right of the page. Write it as a child of `.page`, before the paragraph it belongs to. Prose flows past it; anything wider than the measure starts below it. It holds what a reader may skip: never a step of the argument. On a phone it sits above its paragraph.

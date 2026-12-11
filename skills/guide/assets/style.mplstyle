@@ -9,15 +9,15 @@
 # size, 10.08pt the 14px label, 14.4pt the 20px subheading.
 
 figure.dpi: 100
-figure.facecolor: 333333
+figure.facecolor: 292929
 figure.edgecolor: 000000
-savefig.facecolor: 333333
+savefig.facecolor: 292929
 savefig.dpi: 200
 savefig.bbox: tight
 savefig.pad_inches: 0.16
 
 # The plot sits straight on the panel gray. Only the baseline is drawn, in ink.
-axes.facecolor: 333333
+axes.facecolor: 292929
 axes.edgecolor: 000000
 axes.linewidth: 0.72
 axes.spines.top: False
@@ -26,11 +26,11 @@ axes.spines.left: False
 axes.axisbelow: True
 axes.grid: True
 axes.grid.axis: y
-grid.color: 212121
+grid.color: 181818
 grid.linewidth: 0.72
 
 # Series colours, in order: azure, gold, amethyst, copper, silver, rose.
-axes.prop_cycle: cycler('color', ['528ebf', 'c3ad48', '9466ba', 'ce7b47', 'bec1c6', 'd28aac'])
+axes.prop_cycle: cycler('color', ['5d9fd8', 'c6b151', '966ebf', 'cf7f4c', 'bfc3c8', 'd58bae'])
 
 font.size: 8.64
 text.color: d9d9d9

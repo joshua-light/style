@@ -60,17 +60,22 @@
 :root {
   color-scheme: dark;
 
-  /* Gray surfaces, darkest to lightest. Ink is the only black. */
+  /* Gray surfaces, darkest to lightest. Ink is the only black.
+     They sat 4 points of OKLCH lightness higher at first (page #262626). With
+     nothing between the ink and a darkest gray at 25, the page read shallow
+     and empty, so every surface went down by the same 4 points. Do not go
+     much lower: a black border needs a gray to show on, and ink against the
+     page is already down from 1.39:1 to 1.25:1. */
   --ink: #000000;
-  --sunken: #212121;   /* bar tracks, code, wells */
-  --page: #262626;
-  --inset: #2b2b2b;    /* a box inside a box: nested panels, table rows */
-  --panel: #333333;    /* top-level boxes: panels, slides, callouts */
-  --raised: #3f3f3f;   /* neutral tags */
+  --sunken: #181818;   /* bar tracks, code, wells */
+  --page: #1d1d1d;
+  --inset: #212121;    /* a box inside a box: nested panels, table rows */
+  --panel: #292929;    /* top-level boxes: panels, slides, callouts */
+  --raised: #353535;   /* neutral tags */
   --head: var(--sunken);  /* table heads: flat, one step darker than the rows */
 
   /* Text stops short of white, and the surfaces above stop short of black:
-     near-white on near-black glared in a bold face. Content sits near 11:1 on
+     near-white on near-black glared in a bold face. Content sits near 12:1 on
      the page, where the first palette sat near 15:1. */
   --text: #d9d9d9;
   --text-prose: #bcbcbc;  /* long prose: a shade down, so <strong> can stand out in --text */
@@ -78,34 +83,43 @@
   --text-faint: #888888;
 
   /* The accent is the Warrior class colour (#c69b6d), softened like the data
-     colours below. It dresses text only: links and eyebrows. No chart, bar, or state may use it, so changing the accent never
-     recolours data. */
-  --accent: #bb966e;
+     colours below and then lifted 2 points, so it reads as text beside the
+     lighter azure. It dresses text only: links and eyebrows. No chart, bar,
+     or state may use it, so changing the accent never recolours data. */
+  --accent: #c79c70;
 
   /* Data and state colours: three metals and six enamels. There is no amber or
      lime: neither separates from gold, least of all for colour-blind readers.
-     Each is its pure hue mixed 12% toward mid gray (#707070, in OKLab), so the
-     fills sit with the softened text. Soften a new colour by the same share. */
-  --gold: #c3ad48;
-  --silver: #bec1c6;
-  --copper: #ce7b47;
-  --azure: #528ebf;  /* a step darker than the first azure, which read too bright on note tags */
-  --amethyst: #9466ba;
-  --rose: #d28aac;
+     Each began as its pure hue mixed 12% toward mid gray (#707070, in OKLab),
+     so the fills sit with the softened text. They were then evened in OKLCH,
+     hue kept within 4 degrees: red, green and yellow lost chroma, and azure
+     and amethyst gained lightness. No colour is now more than 1.6 times as
+     loud (in chroma) as another, silver aside; red was 1.8 times azure.
+     A new colour starts from the same 12% and stays inside that range:
+     chroma 0.10 to 0.16. */
+  --gold: #c6b151;
+  --silver: #bfc3c8;
+  --copper: #cf7f4c;
+  --azure: #5d9fd8;  /* lifted with amethyst: the two merged for green-weak sight while both were dark */
+  --amethyst: #966ebf;
+  --rose: #d58bae;
   /* Red and green both lean toward yellow, by request: a warm red, not a
      crimson, and a warm green. Never drift the green toward teal or blue, or
      further toward lime. It sits close to gold for red-green colour-blind
      readers, so it always comes with a word or a delta triangle. */
-  --red: #d64c3b;
-  --green: #7fb64d;
+  --red: #d05245;
+  --green: #7bb354;
   /* Warning yellow, by request. Much lighter than gold so the two stay apart;
      darkening it merges them. */
-  --yellow: #eddc59;
+  --yellow: #eadc73;
+  /* Note blue: the blue azure was before its lift. Under a tag's ink text the
+     lighter one read too bright, so notes keep a blue of their own. */
+  --blue: #528ebf;
 
-  --good: var(--green);  /* green, yellow and red mark state only; never a series */
+  --good: var(--green);  /* green, yellow, red and blue mark state only; never a series */
   --warn: var(--yellow);
   --bad: var(--red);
-  --info: var(--azure);
+  --info: var(--blue);
 
   /* Series colours, assigned in this order. A 7th series folds into --c-other. */
   --c1: var(--azure);
@@ -118,7 +132,7 @@
 
   /* Domain palettes: colours a subject's readers already know. They stand in
      for the series colours when the marks are players or items, and each is
-     softened by the same 12% as the rest. Warrior is the accent's own hue. */
+     softened by the same 12% as the rest. The accent is Warrior, lifted 2 points. */
   --class-death-knight: #bc3241;
   --class-demon-hunter: #9d3ebf;
   --class-druid: #ee7c2d;

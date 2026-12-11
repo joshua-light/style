@@ -97,7 +97,7 @@ MEASURE = """
   }
   return {
     page: { width: root.scrollWidth, height: root.scrollHeight },
-    gray: getComputedStyle(root).getPropertyValue("--page").trim() || "#262626",
+    gray: getComputedStyle(root).getPropertyValue("--page").trim() || "#1d1d1d",
     slides: [...document.querySelectorAll(".deck > .slide")].map(plain),
     parts,
   };
