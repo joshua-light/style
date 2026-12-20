@@ -1432,10 +1432,12 @@ figure > * + figcaption { margin-top: var(--s2); }
 .diagram { display: flex; align-items: center; font-size: var(--fs-label); line-height: var(--lh-label); }
 .node { flex: 1 1 0; min-width: 0; padding: var(--s2) var(--s3); background: var(--panel); border: var(--border); }
 .node > strong { display: block; }
-.node > span { display: block; font-size: var(--fs-note); line-height: var(--lh-note); color: var(--text-dim); }
+/* :not(.icon): a tile is a span child of its node too. Matched, it would turn
+   to display: block, which wins over its centring grid at equal specificity,
+   and its glyph would sit on the top edge. */
+.node > span:not(.icon) { display: block; font-size: var(--fs-note); line-height: var(--lh-note); color: var(--text-dim); }
 /* A tiled node leads with a tile that says what kind of thing the box is.
-   The text sits in a wrapper, so .node > span above does not reach the tile:
-   it would set the tile to display: block and undo its centring grid. */
+   The text sits in a wrapper beside it. */
 .node.tiled { display: flex; align-items: center; gap: var(--s2); }
 .node.tiled > div { min-width: 0; }
 .node.tiled > div > strong, .node.tiled > div > span { display: block; }
