@@ -63,15 +63,15 @@
   /* Gray surfaces, darkest to lightest. Ink is the only black.
      They sat 4 points of OKLCH lightness higher at first (page #262626). With
      nothing between the ink and a darkest gray at 25, the page read shallow
-     and empty, so every surface went down by the same 4 points. Do not go
-     much lower: a black border needs a gray to show on, and ink against the
-     page is already down from 1.39:1 to 1.25:1. */
+     and empty, so every surface went down by the same 4 points (page #1d1d1d).
+     That read too dark, so they came back up by half: 2 points, page at 25.
+     Do not go lower: a black border needs a gray to show on. */
   --ink: #000000;
-  --sunken: #181818;   /* bar tracks, code, wells */
-  --page: #1d1d1d;
-  --inset: #212121;    /* a box inside a box: nested panels, table rows */
-  --panel: #292929;    /* top-level boxes: panels, slides, callouts */
-  --raised: #353535;   /* neutral tags */
+  --sunken: #1d1d1d;   /* bar tracks, code, wells */
+  --page: #222222;
+  --inset: #262626;    /* a box inside a box: nested panels, table rows */
+  --panel: #2e2e2e;    /* top-level boxes: panels, slides, callouts */
+  --raised: #3a3a3a;   /* neutral tags */
   --head: var(--sunken);  /* table heads: flat, one step darker than the rows */
 
   /* Text stops short of white, and the surfaces above stop short of black:

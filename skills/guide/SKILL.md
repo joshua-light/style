@@ -149,11 +149,11 @@ The style is dark only. Never add a light theme.
 | Token | Value | Use |
 | --- | --- | --- |
 | `--ink` | `#000000` | Every border, every outline. The only black. |
-| `--sunken` | `#181818` | Table heads (`--head`), bar tracks, code, wells. |
-| `--page` | `#1d1d1d` | The page. |
-| `--inset` | `#212121` | A box inside a box: nested panels, table rows. |
-| `--panel` | `#292929` | Top-level boxes: panels, callouts, slides. |
-| `--raised` | `#353535` | Neutral tags. |
+| `--sunken` | `#1d1d1d` | Table heads (`--head`), bar tracks, code, wells. |
+| `--page` | `#222222` | The page. |
+| `--inset` | `#262626` | A box inside a box: nested panels, table rows. |
+| `--panel` | `#2e2e2e` | Top-level boxes: panels, callouts, slides. |
+| `--raised` | `#3a3a3a` | Neutral tags. |
 
 - Every container edge is `1px solid #000`. The one other edge is dashed, for a part that is not there yet (see Lines).
 - Nothing is rounded: no `border-radius`. Two shapes are round: the pie chart, and a chart's markers (see Charts). Every box, tag, swatch, and list marker stays square.
